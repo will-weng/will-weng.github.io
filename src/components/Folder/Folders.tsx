@@ -1,5 +1,6 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import styled from "styled-components";
+import { useScrollContext } from "../../context/ScrollContext";
 import { useDynamicViewPortWidth } from "../../context/useViewPortWidth";
 import foldercontent from '../data/folderContent.json';
 import FolderBody from "./FolderBody";
@@ -15,6 +16,7 @@ export interface FolderContentType {
 }
 
 const StyledFolders = styled.div`
+    position: relative;
 `
 
 const getColor = (index: number, total: number) => {
@@ -51,13 +53,34 @@ const findBodyTopOffset = (elemPos: number, width: number) => {
 
 function Folders() {
     const width = useDynamicViewPortWidth();
+    const { scrollTo, scrollTop } = useScrollContext();
     const foldersList: FolderContentType[] = foldercontent as FolderContentType[];
     const [openFolders, setOpenFolders] = useState<boolean[]>(() =>
         foldersList.map((_, i) => i === foldersList.length - 1)
     );
+    const headerRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const suppressCloseUntil = useRef(0);
+    const firstScroll = useRef(true);
 
-    const toggle = (index: number) => {
-        setOpenFolders(prev => prev.map((value, i) => (i === index ? !value : value)));
+    useEffect(() => {
+        if (firstScroll.current) {
+            firstScroll.current = false;
+            return;
+        }
+        if (Date.now() < suppressCloseUntil.current) return;
+        setOpenFolders(prev => (prev.some(Boolean) ? prev.map(() => false) : prev));
+    }, [scrollTop]);
+
+    const handleClick = (index: number) => {
+        setOpenFolders(prev => {
+            const willOpen = !prev[index];
+            return prev.map((_, i) => (i === index && willOpen));
+        });
+        const header = headerRefs.current[index];
+        if (header) {
+            suppressCloseUntil.current = Date.now() + 700;
+            scrollTo(header.offsetTop + 72);
+        }
     };
 
     const total = foldersList.length;
@@ -71,10 +94,11 @@ function Folders() {
                 return (
                     <Fragment key={folder.name}>
                         <FolderHeader
+                            ref={el => { headerRefs.current[i] = el; }}
                             title={folder.tabName ?? folder.name}
                             colour={colour}
                             elemPos={i}
-                            onClick={() => toggle(i)}
+                            onClick={() => handleClick(i)}
                             stickyTop={findTopOffset(i, width)}
                             stickyBottom={findBottomOffset(reversedIndex, width)}
                         />
@@ -82,7 +106,7 @@ function Folders() {
                             folder={folder}
                             colour={colour}
                             isOpen={openFolders[i]}
-                            onClick={() => toggle(i)}
+                            onClick={() => handleClick(i)}
                             stickyTop={findBodyTopOffset(i, width)}
                         />
                     </Fragment>
