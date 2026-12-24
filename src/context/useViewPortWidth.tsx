@@ -23,6 +23,6 @@ export const ViewportProvider = ({ children }: { children: ReactNode }) => {
 
 export const useDynamicViewPortWidth = () => {
     const context = useContext(ViewportContext);
-    if (!context) throw new Error('useViewportWidth must be used within ViewportProvider');
+    if (!context) throw new Error('useDynamicViewPortWidth must be used within ViewportProvider');
     return context;
 };

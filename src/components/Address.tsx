@@ -1,3 +1,4 @@
+import { KeyboardEvent } from "react";
 import { Tooltip } from "react-tooltip";
 import styled from "styled-components";
 
@@ -8,6 +9,13 @@ const AddressStyle = styled.address`
 function Address() {
     const handleCopy = () => {
         navigator.clipboard.writeText("william.weng@hotmail.com");
+    };
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            handleCopy();
+        }
     };
 
     return (
@@ -27,12 +35,15 @@ function Address() {
             <span
                 className="my-email"
                 onClick={handleCopy}
+                onKeyDown={handleKeyDown}
+                role="button"
+                tabIndex={0}
                 style={{ cursor: 'pointer', textDecoration: 'underline' }}
                 data-tooltip-id="copied-tooltip">
                 william.weng@hotmail.com
             </span>
             <Tooltip
-                id="my-tooltip"
+                id="copied-tooltip"
                 anchorSelect=".my-email"
                 content="copied!"
                 openOnClick={true}

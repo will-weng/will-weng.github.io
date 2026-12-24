@@ -19,14 +19,14 @@ const ContentStyle = styled.div`
 
 function Content() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const { registerScrollTarget, updateScrollPosition } = useScrollContext();
+    const { registerScrollTarget } = useScrollContext();
 
     useEffect(() => {
         registerScrollTarget(containerRef.current);
     }, [registerScrollTarget]);
 
     return (
-        <ContentStyle ref={containerRef} onScroll={updateScrollPosition} >
+        <ContentStyle ref={containerRef} >
             <Folders />
         </ContentStyle>
     );

@@ -49,7 +49,8 @@ function generatePath(dynamicLength: number) {
 }
 
 function FolderHeader(prop: FolderHeaderProp) {
-    var { scrollToTop } = useScrollContext();
+    const { scrollToTop } = useScrollContext();
+    const width = useDynamicViewPortWidth();
 
     return (
         <StyledFolderHeader>
@@ -61,7 +62,7 @@ function FolderHeader(prop: FolderHeaderProp) {
                         pointerEvents: 'auto'
                     }}
                     onClick={prop.goToTop ? scrollToTop : undefined}
-                    d={generatePath(useDynamicViewPortWidth())}
+                    d={generatePath(width)}
                     stroke={lighten(0.3, saturate(0.6, prop.colour))}
                     strokeWidth={4}
                     fill={prop.colour}

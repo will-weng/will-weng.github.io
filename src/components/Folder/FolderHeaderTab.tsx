@@ -27,20 +27,19 @@ const StyledFolderHeaderTab = styled.div<{
     pointer-events: auto;
 `
 
-const FindHeaderTabPosition = (elemPos: number) => {
-    const width = useDynamicViewPortWidth();
+const findHeaderTabPosition = (elemPos: number, width: number) => {
     const leftPosition = elemPos % Math.ceil((width - 159) / 160);
-
-    return (100 + leftPosition * 160).toString() + "px";
+    return `${100 + leftPosition * 160}px`;
 }
 
 function FolderHeaderTab(prop: FolderHeaderProp) {
     const { scrollToTop } = useScrollContext();
+    const width = useDynamicViewPortWidth();
     const borderColour = lighten(0.3, saturate(0.5, prop.colour));
     return (
         <StyledFolderHeaderTab
             $colour={prop.colour} $borderColour={borderColour}
-            $position={prop.position ?? FindHeaderTabPosition(prop.elemPos)} $goToTop={prop.goToTop}
+            $position={prop.position ?? findHeaderTabPosition(prop.elemPos, width)} $goToTop={prop.goToTop}
             onClick={prop.goToTop ? scrollToTop : undefined}
         >
             {prop.title}

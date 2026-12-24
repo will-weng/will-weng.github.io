@@ -13,9 +13,10 @@ const GlobalStyles = createGlobalStyle`
         
         scrollbar-width: none;  /* Firefox */
         -ms-overflow-style: none; /* IE 10+ */
-        &::-webkit-scrollbar { /* Hide scrollbar for Chrome, Safari and Opera */
-            display: none;
-        }
+    }
+
+    *::-webkit-scrollbar { /* Hide scrollbar for Chrome, Safari and Opera */
+        display: none;
     }
 
     /*

@@ -11,7 +11,7 @@ const MaintenanceStyle = styled.div`
     left: max(0px, calc((100dvw - 1000px) / 2));
     z-index: 1;
 
-    background-color: ${({ theme }) => theme.colours.Main};;
+    background-color: ${({ theme }) => theme.colours.Main};
     display: flex;
     flex-direction: column;
     justify-content: flex-end;

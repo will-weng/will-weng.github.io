@@ -7,14 +7,14 @@
         "name": "Simul Health",
         "link": "https://www.smarthealth.com.au",
         "dates": "2025 - Current",
-        "summary": "Simul health aim to update Smart Health and implement artificial intelligence to summarise patient details and generate concise medical service reporting"
+        "summary": "Simul Health aims to update Smart Health and implement artificial intelligence to summarise patient details and generate concise medical service reporting."
     },
     {
         "name": "Smart Health Solutions",
         "tabName": "Smart Health",
         "link": "https://www.smarthealth.com.au",
         "dates": "2017 - 2024",
-        "summary": "Smart Health provides hospitals with a cloud solution for patient and medical records. The Smart Health application started in Java but has been implementing a Web User Interface over the recent years. I've gained valuable experience working in a small but competative software business. My main role has been quality assurance and began development in 2022.",
+        "summary": "Smart Health provides hospitals with a cloud solution for patient and medical records. The Smart Health application started in Java but has been implementing a Web User Interface over the recent years. I've gained valuable experience working in a small but competitive software business. My main role has been quality assurance and began development in 2022.",
         "skills": [
             "QFtest",
             "SQL",
@@ -28,7 +28,7 @@
     {
         "name": "Myer",
         "dates": "2017 - 2023",
-        "summary": "Myer online fulfillment was a active job that required efficient work to complete large volumes of customer orders. I learned how to socialise, work with team members and find ways to efficiently do my job.",
+        "summary": "Myer online fulfillment was an active job that required efficient work to complete large volumes of customer orders. I learned how to socialise, work with team members and find ways to efficiently do my job.",
         "skills": [
             "Online fulfillment",
             "Logistics operations"
@@ -38,7 +38,7 @@
         "name": "CREATE",
         "link": "https://www.createunsw.com.au/",
         "dates": "2017 - 2018",
-        "summary": "CREATE was a student led engingeering society at the University of New South Wales. CREATE aimed at making engineering skills more accessible to everyone. It held weekly workshops for software and electrical, created and sold beginner kits for arduinos and ran engineering projects such as participating in Sydney VIVID lights festival every year.",
+        "summary": "CREATE was a student-led engineering society at the University of New South Wales. CREATE aimed at making engineering skills more accessible to everyone. It held weekly workshops for software and electrical, created and sold beginner kits for arduinos and ran engineering projects such as participating in Sydney VIVID lights festival every year.",
         "skills": [
             "Software design",
             "Electronics",
@@ -50,7 +50,7 @@
         "tabName": "Crystalise",
         "link": "https://www.vividsydney.com/event/light/crystallise",
         "dates": "2017",
-        "summary": "Crystallize is a Sydney Vivid light show project.",
+        "summary": "Crystalise is a Sydney Vivid light show project.",
         "skills": [
             "Software design",
             "Electronics",
@@ -61,7 +61,7 @@
         "name": "Maker Mentor at the Michael Crouch Innovation Centre (MCIC)",
         "tabName": "Maker Mentor",
         "dates": "2017",
-        "summary": "The MCIC was a maker space created for students and open to public. As a maker mentor, I had the responsibility to be trained in using equipments such as the laser cutter, 3d printers and the CNC. I'm also the person watching over the space during my volunteering hours to enjoy the safety of others and can provide consultation for people's innovations.",
+        "summary": "The MCIC was a maker space created for students and open to public. As a maker mentor, I had the responsibility to be trained in using equipment such as the laser cutter, 3D printers and the CNC. I'm also the person watching over the space during my volunteering hours to ensure the safety of others and can provide consultation for people's innovations.",
         "skills": [
             "Laser cutting",
             "CAD",
@@ -72,7 +72,7 @@
         "name": "Maker games",
         "tabName": "Maker games",
         "dates": "2017",
-        "summary": "Albert for the blind was a hackathon project at improving accessibility to payment devices",
+        "summary": "Maker games: Albert for the Blind was a hackathon project to improve accessibility of payment devices.",
         "skills": [
             "Android development",
             "User interface design"

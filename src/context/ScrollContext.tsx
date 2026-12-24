@@ -1,34 +1,25 @@
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useRef } from "react";
 
 type ScrollContextType = {
     registerScrollTarget: (ref: HTMLDivElement | null) => void
     scrollToTop: () => void
-    updateScrollPosition: () => void
-    scrollPos: number
-
 };
 
 const ScrollContext = createContext<ScrollContextType | undefined>(undefined);
 
 export const ScrollProvider = ({ children }: { children: React.ReactNode }) => {
     const scrollRef = useRef<HTMLDivElement | null>(null);
-    const [scrollPos, setScrollPos] = useState(0);
 
-    const registerScrollTarget = (ref: HTMLDivElement | null) => {
+    const registerScrollTarget = useCallback((ref: HTMLDivElement | null) => {
         scrollRef.current = ref;
-    };
+    }, []);
 
-    const scrollToTop = () => {
+    const scrollToTop = useCallback(() => {
         scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    const updateScrollPosition = () => {
-        setScrollPos(scrollRef.current?.scrollTop ?? 0);
-    };
-
+    }, []);
 
     return (
-        <ScrollContext.Provider value={{ registerScrollTarget, scrollToTop, updateScrollPosition, scrollPos }}>
+        <ScrollContext.Provider value={{ registerScrollTarget, scrollToTop }}>
             {children}
         </ScrollContext.Provider>
     );
