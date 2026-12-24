@@ -1,12 +1,14 @@
 import { ThemeProvider } from "styled-components";
 import GlobalStyles from "../styles/Global";
-import theme from "../styles/Theme";
 import { ScrollProvider } from "./ScrollContext";
+import { ThemeContextProvider, useThemeContext } from "./ThemeContext";
 import { ViewportProvider } from "./useViewPortWidth";
 
-export const AppProviders = ({ children }: { children: React.ReactNode }) => {
+const ThemedApp = ({ children }: { children: React.ReactNode }) => {
+    const { activeTheme } = useThemeContext();
+
     return (
-        <ThemeProvider theme={theme}>
+        <ThemeProvider theme={activeTheme}>
             <GlobalStyles />
             <ViewportProvider>
                 <ScrollProvider>
@@ -14,5 +16,13 @@ export const AppProviders = ({ children }: { children: React.ReactNode }) => {
                 </ScrollProvider>
             </ViewportProvider>
         </ThemeProvider>
+    );
+};
+
+export const AppProviders = ({ children }: { children: React.ReactNode }) => {
+    return (
+        <ThemeContextProvider>
+            <ThemedApp>{children}</ThemedApp>
+        </ThemeContextProvider>
     );
 };

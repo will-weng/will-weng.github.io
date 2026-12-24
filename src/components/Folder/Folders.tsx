@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { useScrollContext } from "../../context/ScrollContext";
+import { useThemeContext } from "../../context/ThemeContext";
 import { useDynamicViewPortWidth } from "../../context/useViewPortWidth";
 import foldercontent from '../data/folderContent.json';
 import FolderBody from "./FolderBody";
@@ -18,11 +19,6 @@ export interface FolderContentType {
 const StyledFolders = styled.div`
     position: relative;
 `
-
-const getColor = (index: number, total: number) => {
-    const hue = (index * 360 / total) % 360;
-    return `hsl(${hue}, 75%, 15%)`;
-}
 
 const columnsFor = (width: number) => Math.ceil((width - 159) / 160);
 
@@ -54,6 +50,7 @@ const findBodyTopOffset = (elemPos: number, width: number) => {
 function Folders() {
     const width = useDynamicViewPortWidth();
     const { scrollTo, scrollTop } = useScrollContext();
+    const { activeTheme } = useThemeContext();
     const foldersList: FolderContentType[] = foldercontent as FolderContentType[];
     const [openFolders, setOpenFolders] = useState<boolean[]>(() =>
         foldersList.map((_, i) => i === foldersList.length - 1)
@@ -88,7 +85,7 @@ function Folders() {
     return (
         <StyledFolders>
             {foldersList.map((folder, i) => {
-                const colour = getColor(i, total);
+                const colour = activeTheme.folderColours[i % activeTheme.folderColours.length];
                 const reversedIndex = total - 1 - i;
 
                 return (

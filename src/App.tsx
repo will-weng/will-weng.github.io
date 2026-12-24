@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import GoToTop from './components/Folder/GoToTop';
+import ThemePicker from './components/ThemePicker';
 import Content from './Content';
 import { AppProviders } from './context/AppProvider';
 import Header from './Header';
@@ -19,6 +20,7 @@ function App() {
                 <Header />
                 <Content />
                 <GoToTop />
+                <ThemePicker />
             </StyleApp>
         </AppProviders>
     );
