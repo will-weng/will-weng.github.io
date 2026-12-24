@@ -9,9 +9,9 @@ const ContentStyle = styled.div`
     max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
-    height: calc(100dvh - 200px);
+    height: calc(100dvh - 100px);
     background-color: ${({ theme }) => theme.colours.Main};
-    margin-top: 200px;
+    margin-top: 100px;
 
     overflow-x: hidden;
     overflow-y: scroll;

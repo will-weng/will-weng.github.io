@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import GoToTop from './components/Folder/GoToTop';
-import Maintenance from './components/Maintenance';
 import Content from './Content';
 import { AppProviders } from './context/AppProvider';
 import Header from './Header';
@@ -18,7 +17,6 @@ function App() {
         <AppProviders>
             <StyleApp>
                 <Header />
-                <Maintenance />
                 <Content />
                 <GoToTop />
             </StyleApp>

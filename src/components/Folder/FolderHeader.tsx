@@ -1,6 +1,6 @@
+import { forwardRef } from "react";
 import { lighten, saturate } from "polished";
 import styled from "styled-components";
-import { useScrollContext } from "../../context/ScrollContext";
 import { useDynamicViewPortWidth } from "../../context/useViewPortWidth";
 import FolderHeaderTab from "./FolderHeaderTab";
 
@@ -10,13 +10,22 @@ export interface FolderHeaderProp {
     elemPos: number
     position?: string;
     goToTop?: boolean
+    onClick?: () => void
+    stickyTop?: string
+    stickyBottom?: string
 }
 
-const StyledFolderHeader = styled.div`
-    position: relative;
+const StyledFolderHeader = styled.div<{
+    $stickyTop?: string
+    $stickyBottom?: string
+}>`
+    position: sticky;
+    top: ${props => props.$stickyTop ?? 'auto'};
+    bottom: ${props => props.$stickyBottom ?? 'auto'};
     width: 1000px;
     height: 200px;
     background: transparent;
+    z-index: 1;
 `
 
 const StyledSVG = styled.svg`
@@ -48,20 +57,19 @@ function generatePath(dynamicLength: number) {
   `;
 }
 
-function FolderHeader(prop: FolderHeaderProp) {
-    const { scrollToTop } = useScrollContext();
+const FolderHeader = forwardRef<HTMLDivElement, FolderHeaderProp>((prop, ref) => {
     const width = useDynamicViewPortWidth();
 
     return (
-        <StyledFolderHeader>
+        <StyledFolderHeader ref={ref} $stickyTop={prop.stickyTop} $stickyBottom={prop.stickyBottom}>
             <FolderHeaderTab {...prop} />
             <StyledSVG>
                 <path
                     style={{
-                        cursor: prop.goToTop ? 'n-resize' : 'default',
+                        cursor: prop.goToTop ? 'n-resize' : 'pointer',
                         pointerEvents: 'auto'
                     }}
-                    onClick={prop.goToTop ? scrollToTop : undefined}
+                    onClick={prop.onClick}
                     d={generatePath(width)}
                     stroke={lighten(0.3, saturate(0.6, prop.colour))}
                     strokeWidth={4}
@@ -71,6 +79,6 @@ function FolderHeader(prop: FolderHeaderProp) {
             </StyledSVG>
         </StyledFolderHeader>
     );
-}
+});
 
 export default FolderHeader;

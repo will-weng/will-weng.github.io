@@ -9,9 +9,9 @@ export interface OpenFolderProps {
 }
 
 const StyledOpenFolder = styled.div<{ $colour: string, $isOpen: boolean }>`
-    max-height: ${props => props.$isOpen ? "calc(100dvh - 500px)" : "0px"};
+    max-height: ${props => props.$isOpen ? "calc(100dvh - 400px)" : "0px"};
     transition: max-height 0.5s ease;
-    height: calc(100dvh - 500px);
+    height: calc(100dvh - 400px);
     overflow: hidden;
     border-left-style: solid;
     border-right-style: solid;
