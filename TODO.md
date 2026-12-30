@@ -13,6 +13,8 @@
 - [ ] Files like paper that animates into view when folder "opens"
 - [ ] Updating header shape
 - [ ] Folder content formatting
+- [ ] Shadow shouldn't be solid
+- [ ] Extend header tab when animated instead of showing border of header
 
 ## Files
 - [x] Title
