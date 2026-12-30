@@ -6,10 +6,13 @@
 - [ ] multi-layer if vertical screen 500px width
 - [x] Click to expand
 - [x] Scroll and layout handling
+- [ ] Fix flickering/visual artifact when opening folder
+- [ ] Make folder header click/hover through transparent areas
 
 ## Folder
 - [ ] Files like paper that animates into view when folder "opens"
 - [ ] Updating header shape
+- [ ] Folder content formatting
 
 ## Files
 - [x] Title
@@ -26,3 +29,6 @@
 ## Embeded links
 - [ ] thumbnail
 - [ ] better text
+
+## Mobile
+- [ ] Mobile UI handling
