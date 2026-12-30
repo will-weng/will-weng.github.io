@@ -1,4 +1,3 @@
-import { lighten, saturate } from "polished";
 import styled from "styled-components";
 
 export interface OpenFolderProps {
@@ -15,8 +14,8 @@ const StyledOpenFolder = styled.div<{ $colour: string, $isOpen: boolean }>`
     overflow: hidden;
     border-left-style: solid;
     border-right-style: solid;
-    border-width: 4px;
-    border-color: ${props => lighten(0.3, saturate(0.5, props.$colour))};
+    border-width: 2px;
+    border-color: ${props => props.theme.border.sidesCss(props.$colour)};
     background-color: ${props => props.$colour};
 `
 
