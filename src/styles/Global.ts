@@ -45,6 +45,29 @@ const GlobalStyles = createGlobalStyle`
     h1 {
         margin: 10px 0px 10px 0px;
     }
+
+    a, button, h1 {
+        transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    button:hover {
+        transform: translateY(-1px);
+    }
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        pointer-events: none;
+        opacity: ${({ theme }) => theme.grain.opacity};
+        mix-blend-mode: ${({ theme }) => theme.grain.blend};
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 160px 160px;
+    }
 `
 
 export default GlobalStyles;
