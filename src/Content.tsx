@@ -1,11 +1,7 @@
-import Address from "./components/Address";
-import Main from "./components/Main";
-import Maintenance from "./components/Maintenance";
-import AboutMe from "./components/AboutMe";
-import Header from "./components/Header";
+import { useEffect, useRef } from "react";
 import styled from "styled-components";
-import Footer from "./components/Footer";
-import TodoList from "./components/TodoList";
+import Folders from "./components/Folder/Folders";
+import { useScrollContext } from "./context/ScrollContext";
 
 const ContentStyle = styled.div`
     display: flex;
@@ -13,30 +9,25 @@ const ContentStyle = styled.div`
     max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
-    height: 100vh;
-    height: 100dvh;
+    height: calc(100dvh - 100px);
     background-color: ${({ theme }) => theme.colours.Main};
+    margin-top: 100px;
 
-    > * {
-        padding-left: 40px;
-        padding-right: 40px;
-    }
-
-    * {
-        background-color: ${({ theme }) => theme.colours.Main};
-    }
+    overflow-x: hidden;
+    overflow-y: scroll;
 `
 
 function Content() {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const { registerScrollTarget, handleScroll } = useScrollContext();
+
+    useEffect(() => {
+        registerScrollTarget(containerRef.current);
+    }, [registerScrollTarget]);
+
     return (
-        <ContentStyle>
-            <Header />
-            <AboutMe />
-            <Maintenance />
-            {/* <Main />
-            <TodoList />
-            <Address />
-            <Footer /> */}
+        <ContentStyle ref={containerRef} onScroll={handleScroll} >
+            <Folders />
         </ContentStyle>
     );
 }

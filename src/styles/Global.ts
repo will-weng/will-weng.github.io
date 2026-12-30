@@ -7,11 +7,17 @@ const GlobalStyles = createGlobalStyle`
         box-sizing: border-box;
         line-height: 1.25;
         margin: 0;
-        background-color: ${({ theme }) => theme.colours.Background};
-        color: ${({ theme }) => theme.colours.Text};
         font-family: ${({ theme }) => theme.font.text};
+        color: ${({ theme }) => theme.colours.Text};
+        
+        scrollbar-width: none;  /* Firefox */
+        -ms-overflow-style: none; /* IE 10+ */
     }
-    
+
+    *::-webkit-scrollbar { /* Hide scrollbar for Chrome, Safari and Opera */
+        display: none;
+    }
+
     /*
         Remove list styles (bullets/numbers)
         in case you use it with normalize.css

@@ -1,0 +1,25 @@
+Folder Handler
+    - Given section headings, handle Tab position and width
+    - 1000 px width
+    - multi-layer if vertical screen 500px width
+    - Click to expand
+    - Scroll and layout handling
+
+Folder
+    - Files like paper that animates into view when folder "opens"
+
+Files
+    - Title
+    - Summary
+    - Content
+
+Header:
+    - Icons/images
+    - Handle vertical screen squishing
+
+Theme:
+    - Colour picking
+
+Embeded links:
+    - thumbnail
+    - better text
