@@ -18,34 +18,34 @@ export interface FolderContentType {
 
 const StyledFolders = styled.div`
     position: relative;
+    margin-top: -68px;
 `
 
 const columnsFor = (width: number) => Math.ceil((width - 159) / 160);
 
-const findTopOffset = (elemPos: number, width: number) => {
+const gridPosition = (elemPos: number, width: number) => {
     const cols = columnsFor(width);
-    const leftPosition = elemPos % cols;
-    const row = Math.floor(elemPos / cols);
+    return {
+        row: Math.floor(elemPos / cols),
+        left: elemPos % cols
+    };
+};
 
-    return `${row * 30 + leftPosition * 5 - 72}px`;
-}
+const pileOffset = (elemPos: number, width: number) => {
+    const { row, left } = gridPosition(elemPos, width);
+    return row * 30 + left * 5;
+};
 
-const findBottomOffset = (elemPos: number, width: number) => {
-    const cols = columnsFor(width);
-    const leftPosition = elemPos % cols;
-    const row = Math.floor(elemPos / cols);
+const findTopOffset = (elemPos: number, width: number) =>
+    `${pileOffset(elemPos, width) - 68}px`;
 
-    return `${row * 30 + leftPosition * 5 - 40}px`;
-}
+const findBottomOffset = (elemPos: number, width: number) =>
+    `${pileOffset(elemPos, width) - 40}px`;
 
 const findBodyTopOffset = (elemPos: number, width: number) => {
-    const cols = columnsFor(width);
-    const leftPosition = elemPos % cols;
-    const row = Math.floor(elemPos / cols);
-
     // Header is 200px tall, so the body sits right below it.
-    return `${row * 30 + leftPosition * 5 + 128}px`;
-}
+    return `${pileOffset(elemPos, width) + 132}px`;
+};
 
 function Folders() {
     const width = useDynamicViewPortWidth();
@@ -58,6 +58,11 @@ function Folders() {
     const headerRefs = useRef<(HTMLDivElement | null)[]>([]);
     const suppressCloseUntil = useRef(0);
     const firstScroll = useRef(true);
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+    const setFolderHover = (index: number, hovered: boolean) => {
+        setHoveredIndex(current => (hovered ? index : (current === index ? null : current)));
+    };
 
     useEffect(() => {
         if (firstScroll.current) {
@@ -98,6 +103,9 @@ function Folders() {
                             onClick={() => handleClick(i)}
                             stickyTop={findTopOffset(i, width)}
                             stickyBottom={findBottomOffset(reversedIndex, width)}
+                            hovered={hoveredIndex === i}
+                            onHoverChange={hovered => setFolderHover(i, hovered)}
+                            index={i}
                         />
                         <FolderBody
                             folder={folder}
@@ -105,6 +113,9 @@ function Folders() {
                             isOpen={openFolders[i]}
                             onClick={() => handleClick(i)}
                             stickyTop={findBodyTopOffset(i, width)}
+                            hovered={hoveredIndex === i}
+                            onHoverChange={hovered => setFolderHover(i, hovered)}
+                            index={i}
                         />
                     </Fragment>
                 );

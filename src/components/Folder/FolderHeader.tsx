@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
-import { lighten, saturate } from "polished";
 import styled from "styled-components";
+import { useThemeContext } from "../../context/ThemeContext";
 import { useDynamicViewPortWidth } from "../../context/useViewPortWidth";
 import FolderHeaderTab from "./FolderHeaderTab";
 
@@ -13,11 +13,15 @@ export interface FolderHeaderProp {
     onClick?: () => void
     stickyTop?: string
     stickyBottom?: string
+    hovered?: boolean
+    onHoverChange?: (hovered: boolean) => void
+    index?: number
 }
 
 const StyledFolderHeader = styled.div<{
     $stickyTop?: string
     $stickyBottom?: string
+    $hovered?: boolean
 }>`
     position: sticky;
     top: ${props => props.$stickyTop ?? 'auto'};
@@ -26,6 +30,8 @@ const StyledFolderHeader = styled.div<{
     height: 200px;
     background: transparent;
     z-index: 1;
+    transition: filter 0.2s ease;
+    filter: brightness(${props => (props.$hovered ? 1.08 : 1)}) drop-shadow(2px -2px 0 rgba(0, 0, 0, 0.5)) drop-shadow(4px -6px 2px rgba(0, 0, 0, 0.35));
 `
 
 const StyledSVG = styled.svg`
@@ -59,10 +65,26 @@ function generatePath(dynamicLength: number) {
 
 const FolderHeader = forwardRef<HTMLDivElement, FolderHeaderProp>((prop, ref) => {
     const width = useDynamicViewPortWidth();
+    const { activeTheme } = useThemeContext();
+    const d = generatePath(width);
+    const sides = activeTheme.border.sides(prop.colour);
+    const rightEdge = width + 198;
+    const strokeWidth = 2;
 
     return (
-        <StyledFolderHeader ref={ref} $stickyTop={prop.stickyTop} $stickyBottom={prop.stickyBottom}>
-            <FolderHeaderTab {...prop} />
+        <StyledFolderHeader
+            ref={ref}
+            $stickyTop={prop.stickyTop}
+            $stickyBottom={prop.stickyBottom}
+            $hovered={prop.hovered}
+            data-folder-index={prop.index}
+            onMouseEnter={() => prop.onHoverChange?.(true)}
+            onMouseLeave={event => {
+                const related = event.relatedTarget as Element | null;
+                if (related?.closest(`[data-folder-index="${prop.index}"]`)) return;
+                prop.onHoverChange?.(false);
+            }}
+        >
             <StyledSVG>
                 <path
                     style={{
@@ -70,13 +92,23 @@ const FolderHeader = forwardRef<HTMLDivElement, FolderHeaderProp>((prop, ref) =>
                         pointerEvents: 'auto'
                     }}
                     onClick={prop.onClick}
-                    d={generatePath(width)}
-                    stroke={lighten(0.3, saturate(0.6, prop.colour))}
-                    strokeWidth={4}
+                    d={d}
+                    stroke={activeTheme.border.colour(prop.colour)}
+                    strokeWidth={strokeWidth}
                     fill={prop.colour}
                     strokeLinecap="round"
                 />
+                <line
+                    x1={rightEdge}
+                    y1={0}
+                    x2={rightEdge}
+                    y2={200}
+                    stroke={sides.right}
+                    strokeWidth={strokeWidth}
+                    style={{ pointerEvents: 'none' }}
+                />
             </StyledSVG>
+            <FolderHeaderTab {...prop} />
         </StyledFolderHeader>
     );
 });

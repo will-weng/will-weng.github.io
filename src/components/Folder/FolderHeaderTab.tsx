@@ -1,11 +1,10 @@
-import { lighten, saturate } from "polished";
 import styled from "styled-components";
 import { useDynamicViewPortWidth } from "../../context/useViewPortWidth";
-import { FolderHeaderProp } from "./FolderHeader";
+import type { FolderHeaderProp } from "./FolderHeader";
 
 const StyledFolderHeaderTab = styled.div<{
-    $colour: string, $borderColour: string,
-    $position: string, $goToTop?: boolean
+    $colour: string,
+    $position: string, $goToTop?: boolean, $hovered?: boolean
 }>`
     display: flex;
     flex-direction: column;
@@ -18,12 +17,16 @@ const StyledFolderHeaderTab = styled.div<{
     border-radius: 20px 20px 0 0;
     left: ${props => props.$position};
     top: 72px;
+    z-index: 2;
     background-color: ${props => props.$colour};
     border-style: solid;
-    border-color: ${props => props.$borderColour};
-    border-width: 4px 4px 0 4px;
+    border-color: ${props => props.theme.border.sidesCss(props.$colour)};
+    border-width: 3px 3px 0 3px;
+    font-family: ${({ theme }) => theme.font.text};
     cursor: ${props => (props.$goToTop ? 'n-resize' : 'pointer')};
     pointer-events: auto;
+    transition: transform 0.2s ease;
+    transform: ${props => (props.$hovered ? 'translateY(-3px)' : 'none')};
 `
 
 const findHeaderTabPosition = (elemPos: number, width: number) => {
@@ -33,11 +36,12 @@ const findHeaderTabPosition = (elemPos: number, width: number) => {
 
 function FolderHeaderTab(prop: FolderHeaderProp) {
     const width = useDynamicViewPortWidth();
-    const borderColour = lighten(0.3, saturate(0.5, prop.colour));
     return (
         <StyledFolderHeaderTab
-            $colour={prop.colour} $borderColour={borderColour}
-            $position={prop.position ?? findHeaderTabPosition(prop.elemPos, width)} $goToTop={prop.goToTop}
+            $colour={prop.colour}
+            $position={prop.position ?? findHeaderTabPosition(prop.elemPos, width)}
+            $goToTop={prop.goToTop}
+            $hovered={prop.hovered}
             onClick={prop.onClick}
         >
             {prop.title}
