@@ -31,7 +31,9 @@ const StyledFolderHeader = styled.div<{
     background: transparent;
     z-index: 1;
     transition: filter 0.2s ease;
-    filter: brightness(${props => (props.$hovered ? 1.08 : 1)}) drop-shadow(2px -2px 0 rgba(0, 0, 0, 0.5)) drop-shadow(4px -6px 2px rgba(0, 0, 0, 0.35));
+    filter: brightness(${props => (props.$hovered ? 1.08 : 1)})
+        drop-shadow(${props => (props.$hovered ? '4px -4px 0 rgba(0, 0, 0, 0.5)' : '-2px -2px 0 rgba(0, 0, 0, 0.5)')})
+        drop-shadow(${props => (props.$hovered ? '8px -10px 4px rgba(0, 0, 0, 0.35)' : '-4px -6px 2px rgba(0, 0, 0, 0.35)')});
 `
 
 const StyledSVG = styled.svg`
